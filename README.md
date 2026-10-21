@@ -23,8 +23,16 @@ assets/         imagens das telas
 - Ordem de serviço com orçamento e recibo em PDF, enviados pelo WhatsApp.
 - Cadastro de clientes com histórico, e catálogo de peças com margem.
 - Cobrança parcelada ou que se repete, semanal, quinzenal ou mensal.
-- Análise do negócio: panorama em sete janelas de tempo, gráfico de velas e
-  projeção de 7, 15 e 30 dias.
+- Meta de lucro dividida em meta de hoje e da semana, com cartões que ficam
+  verdes, âmbar ou vermelhos e dizem o que falta e por quê.
+- Análise do negócio: panorama em sete janelas de tempo e gráfico de bolsa
+  (velas, médias de 9 e 21, Bollinger, soma móvel, meta e previsão separada
+  do realizado), com zoom e tela cheia.
+- Venda de balcão sem defeito nem diagnóstico, e peça nova cadastrada direto
+  na ordem de serviço.
+- Aparência do seu jeito: tema Escuro, Grafite, Meia-noite ou Claro, oito
+  cores de destaque, fonte, tamanho do texto e cantos; no celular, também as
+  cores do papel de parede (Material You).
 - Ditado por voz transcrito **no próprio aparelho** — o áudio não é enviado
   para servidor nenhum.
 - Funciona sem internet. A nuvem é opcional, e serve para levar os mesmos

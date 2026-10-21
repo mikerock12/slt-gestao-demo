@@ -170,6 +170,14 @@
   .preco b { color: var(--acento); font-size: 27px; display: block; }
   .preco small { color: var(--texto-suave); font-size: 13.5px; }
 
+  .galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 22px;
+    margin-top: 30px;
+  }
+  .destaque-largo { margin-bottom: 8px; }
+
   footer {
     border-top: 1px solid var(--borda);
     padding: 40px 0 56px;
@@ -199,6 +207,7 @@
       </div>
     </div>
     <a class="botao botao-neutro" href="#recursos">O que faz</a>
+    <a class="botao botao-neutro" href="#aparencia">Do seu jeito</a>
     <a class="botao botao-zap" href="https://wa.me/5551986382043?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20SLT%20Gest%C3%A3o."
        target="_blank" rel="noopener">Falar no WhatsApp</a>
   </div>
@@ -228,6 +237,7 @@
       <div><b>Funciona offline</b><small>a internet caiu e o atendimento continua</small></div>
       <div><b>PC + celular</b><small>os mesmos dados nos dois, sincronizados</small></div>
       <div><b>Ditado no aparelho</b><small>o áudio não sai do seu computador</small></div>
+      <div><b>Do seu jeito</b><small>4 temas, 8 cores, letra e tamanho à escolha</small></div>
     </div>
   </div>
 </div>
@@ -242,19 +252,22 @@
 
     <div class="recurso">
       <div class="texto">
-        <h3>O retrato da oficina, ao abrir</h3>
+        <h3>A meta de hoje e da semana, ao abrir</h3>
         <p>
-          Quanto entrou hoje, na semana e no mês. Quantos aparelhos estão na bancada. Quanto
-          há para receber. Cada número leva à lista que o formou — clicar em "esta semana"
-          abre exatamente as ordens daquela semana.
+          Você diz quanto quer de lucro no mês e o programa divide o caminho: quanto falta
+          hoje, quanto falta na semana e quantos atendimentos isso dá. Os dois cartões ficam
+          verdes quando a meta está no ritmo, âmbar quando está perto e vermelhos quando está
+          longe — com o porquê escrito embaixo.
         </p>
         <ul>
+          <li>Quanto já está combinado nas OS em aberto e quanto isso cobre do que falta</li>
+          <li>Tendência de fechamento da semana e os serviços que mais deixam lucro</li>
+          <li>Faturado, a receber e projeção logo abaixo; cada número abre a lista que o formou</li>
           <li>Busca única no topo: cliente, telefone, número da OS, IMEI, produto</li>
-          <li>Um clique na linha abre a ordem</li>
         </ul>
       </div>
       <figure>
-        <img src="assets/01-painel.png" alt="Tela inicial do SLT Gestão com indicadores de faturamento e a lista de atendimentos em aberto" loading="lazy">
+        <img src="assets/01-painel.png" alt="Tela inicial do SLT Gestão com os cartões da meta de hoje e da semana, indicadores de faturamento e dicas para a meta" loading="lazy">
       </figure>
     </div>
 
@@ -269,6 +282,7 @@
         <ul>
           <li>Garantia calculada a partir da entrega</li>
           <li>Anotação interna que nunca sai impressa</li>
+          <li>Venda de balcão também é OS — sem defeito nem diagnóstico para preencher</li>
         </ul>
       </div>
       <figure>
@@ -281,16 +295,19 @@
         <h3>Para onde o negócio está indo</h3>
         <p>
           O mesmo dinheiro visto em sete distâncias — hoje, semana, mês, trimestre, semestre,
-          ano e desde o começo. O gráfico é de velas: verde quando o período faturou mais que
-          o anterior, vermelho quando faturou menos. A linha laranja é o lucro.
+          ano e desde o começo. O gráfico é de bolsa: cada vela mostra abertura, máxima,
+          mínima e fechamento do período, verde quando subiu e vermelha quando caiu, com a
+          linha do lucro e a da meta por cima.
         </p>
         <ul>
-          <li>Projeção de 7, 15 e 30 dias, separando o que já está combinado do que é estimativa</li>
+          <li>Médias de 9 e 21 períodos, bandas de Bollinger e soma móvel — liga e desliga cada uma</li>
+          <li>Por dia, semana ou mês, num intervalo de datas à escolha, com zoom e tela cheia</li>
+          <li>Velas tracejadas à direita: o que está previsto nas OS e a estimativa, sempre separados do realizado</li>
           <li>Clientes que voltam, clientes que sumiram, serviços que mais rendem</li>
         </ul>
       </div>
       <figure>
-        <img src="assets/03-evolucao.png" alt="Aba Evolução com panorama em sete janelas de tempo e gráfico de velas do faturamento" loading="lazy">
+        <img src="assets/03-evolucao.png" alt="Aba Evolução com panorama em sete janelas de tempo e gráfico de velas com médias, Bollinger, meta e previsão" loading="lazy">
       </figure>
     </div>
 
@@ -314,6 +331,7 @@
         <p>
           Preço de custo, preço de venda e fornecedor. Na hora de montar a OS, a peça entra
           pelo catálogo e o lucro do atendimento aparece antes de você fechar o orçamento.
+          Peça que ainda não está cadastrada? Cadastre ali mesmo, sem sair da ordem.
         </p>
       </div>
       <figure>
@@ -323,17 +341,79 @@
 
     <div class="recurso">
       <div class="texto">
-        <h3>Quem paga em partes</h3>
+        <h3>Abrir uma OS, e quem paga em partes</h3>
         <p>
-          Parcelamento e cobrança que se repete, no ritmo que você combinou: toda semana, a
-          cada duas, ou todo mês. Cada parcela tem data e um botão de "recebi" — e o
-          "a receber" passa a mostrar só o que falta entrar, com o vencimento mais próximo
-          na frente.
+          Cliente, aparelho, atendimento e valores numa tela só, com o total e o lucro do
+          atendimento calculados enquanto você digita. Parcelamento e cobrança que se repete
+          seguem o ritmo que você combinou: toda semana, a cada duas, ou todo mês. Cada
+          parcela tem data e um botão de "recebi" — e o "a receber" mostra só o que falta
+          entrar, com o vencimento mais próximo na frente.
         </p>
       </div>
       <figure>
-        <img src="assets/06-nova-os.png" alt="Tela de abertura de ordem de serviço com o bloco de cobrança programada" loading="lazy">
+        <img src="assets/06-nova-os.png" alt="Tela de abertura de ordem de serviço com cliente, equipamento, valores, lucro do atendimento e prazos" loading="lazy">
       </figure>
+    </div>
+  </div>
+</section>
+
+<section id="aparencia">
+  <div class="faixa">
+    <h2>Do seu jeito</h2>
+    <p class="sub">
+      Em Configurações → Aparência você escolhe o tema, a cor de destaque, a letra, o tamanho
+      do texto e o arredondamento dos cartões. A mudança aparece na hora, e o celular tem a
+      escolha dele — inclusive seguir o modo claro/escuro do aparelho ou usar as cores do
+      papel de parede (Android 12 ou mais novo).
+    </p>
+
+    <figure class="destaque-largo">
+      <img src="assets/07-aparencia.png" alt="Cartão Aparência com os quatro temas, as oito cores de destaque, a fonte, o tamanho do texto, os cantos e a prévia" loading="lazy">
+      <figcaption>Escuro, Grafite, Meia-noite ou Claro; laranja, azul, verde, roxo, rosa, vermelho, ciano ou âmbar.</figcaption>
+    </figure>
+
+    <div class="galeria">
+      <figure>
+        <img src="assets/08-claro-azul.png" alt="Tela inicial no tema Claro com destaque azul" loading="lazy">
+        <figcaption>Claro com azul — bom para o balcão com muita luz.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/09-grafite-verde.png" alt="Tela inicial no tema Grafite com destaque verde" loading="lazy">
+        <figcaption>Grafite com verde, um escuro mais suave.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/10-meia-noite-roxo.png" alt="Aba Evolução no tema Meia-noite com destaque roxo" loading="lazy">
+        <figcaption>Meia-noite com roxo, no gráfico da Evolução.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/11-claro-laranja.png" alt="Lista de ordens de serviço no tema Claro com o laranja de sempre" loading="lazy">
+        <figcaption>Claro com o laranja de sempre.</figcaption>
+      </figure>
+    </div>
+
+    <div class="cartoes" style="margin-top:30px">
+      <div class="cartao">
+        <h3>Legível em qualquer combinação</h3>
+        <p>
+          No tema claro a cor de destaque escurece sozinha até ser lida sobre o branco. As 32
+          combinações de tema e cor são conferidas por teste, para valores, botões e avisos
+          nunca sumirem no fundo.
+        </p>
+      </div>
+      <div class="cartao">
+        <h3>Letra e tamanho</h3>
+        <p>
+          Seis fontes no computador, cinco no celular, cada uma mostrada na própria letra. O
+          tamanho vai de compacto a muito grande, e a tela inteira cresce junto.
+        </p>
+      </div>
+      <div class="cartao">
+        <h3>Voltar ao padrão</h3>
+        <p>
+          Um botão devolve o preto e laranja de sempre. A aparência fica fora do backup dos
+          dados: trocar de tema nunca mexe nas suas ordens.
+        </p>
+      </div>
     </div>
   </div>
 </section>
