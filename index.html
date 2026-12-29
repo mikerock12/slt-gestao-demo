@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SLT Gestão — o sistema da assistência técnica</title>
-<meta name="description" content="Ordens de serviço, clientes, produtos e dinheiro no lugar. Funciona sem internet, sincroniza com o celular e entende o que você dita. Feito por quem trabalha em assistência técnica.">
+<meta name="description" content="Ordens de serviço, clientes, produtos, PDFs profissionais e caixa real. Funciona sem internet, sincroniza com o celular Android e entende o que você dita. Teste grátis por 7 dias.">
+<link rel="canonical" href="https://sltgestao.smellsliketech.com.br/">
 
 <meta property="og:title" content="SLT Gestão — o sistema da assistência técnica">
-<meta property="og:description" content="Ordens de serviço, clientes e dinheiro no lugar. Funciona offline, sincroniza com o celular e entende o que você dita.">
+<meta property="og:description" content="Ordens de serviço, clientes, PDFs e caixa real. Funciona offline no Windows, sincroniza com o app Android no Google Play e entende o que você dita.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://sltgestao.smellsliketech.com.br/">
 
 <style>
   :root {
@@ -50,12 +52,12 @@
   header .faixa {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     padding-top: 14px;
     padding-bottom: 14px;
     flex-wrap: wrap;
   }
-  .marca { display: flex; align-items: center; gap: 11px; margin-right: auto; }
+  .marca { display: flex; align-items: center; gap: 11px; margin-right: auto; text-decoration: none; }
   .selo {
     width: 34px; height: 34px; border-radius: 9px;
     background: var(--acento); color: #0a0a0b;
@@ -67,7 +69,9 @@
   .marca small { display: block; color: var(--texto-suave); font-size: 11.5px; line-height: 1.2; }
 
   .botao {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     padding: 11px 20px;
     border-radius: 8px;
     font-weight: 600;
@@ -78,9 +82,22 @@
   }
   .botao-principal { background: var(--acento); color: #0a0a0b; }
   .botao-zap { background: var(--whatsapp); color: #06120a; }
+  .botao-play { background: #141821; border-color: #3a4152; color: var(--texto-forte); }
+  .botao-play:hover { border-color: var(--acento); }
   .botao-neutro { border-color: var(--borda); color: var(--texto); background: var(--superficie-alta); }
 
   .heroi { padding: 72px 0 56px; }
+  .selo-topo {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--acento-suave);
+    border: 1px solid rgba(255,107,0,.45);
+    color: #ff9c52;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
   .heroi h1 {
     font-size: clamp(30px, 5.2vw, 50px);
     line-height: 1.12;
@@ -91,10 +108,10 @@
   .heroi h1 span { color: var(--acento); }
   .heroi p.linha {
     font-size: clamp(16px, 2.2vw, 19px);
-    max-width: 660px;
+    max-width: 680px;
     margin: 0 0 14px;
   }
-  .heroi p.miudo { color: var(--texto-suave); font-size: 14.5px; max-width: 620px; }
+  .heroi p.miudo { color: var(--texto-suave); font-size: 14.5px; max-width: 640px; }
   .acoes { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
 
   .tira {
@@ -109,7 +126,7 @@
     border-radius: 10px;
     padding: 16px 18px;
   }
-  .tira b { display: block; color: var(--acento); font-size: 21px; }
+  .tira b { display: block; color: var(--acento); font-size: 20px; }
   .tira small { color: var(--texto-suave); font-size: 13px; }
 
   section { padding: 56px 0; border-top: 1px solid var(--borda); }
@@ -119,7 +136,7 @@
     margin: 0 0 8px;
     letter-spacing: -.3px;
   }
-  section > .faixa > p.sub { color: var(--texto-suave); margin: 0 0 32px; max-width: 700px; }
+  section > .faixa > p.sub { color: var(--texto-suave); margin: 0 0 32px; max-width: 720px; }
 
   .recurso {
     display: grid;
@@ -142,6 +159,19 @@
     display: block;
   }
   figcaption { color: var(--texto-suave); font-size: 12.5px; margin-top: 8px; }
+
+  .galeria-mobile {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+  }
+  .galeria-mobile figure img {
+    border-radius: 16px;
+    border: 1px solid var(--borda);
+    box-shadow: 0 14px 28px rgba(0,0,0,.45);
+  }
+  .galeria-mobile figcaption { text-align: center; }
 
   .cartoes {
     display: grid;
@@ -191,43 +221,47 @@
 
 <header>
   <div class="faixa">
-    <div class="marca">
+    <a class="marca" href="/">
       <div class="selo">S</div>
       <div>
         <b>SLT <span>GESTÃO</span></b>
         <small>Smells Like Tech</small>
       </div>
-    </div>
-    <a class="botao botao-neutro" href="#recursos">O que faz</a>
-    <a class="botao botao-zap" href="https://wa.me/5551986382043?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20SLT%20Gest%C3%A3o."
-       target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </a>
+    <a class="botao botao-neutro" href="#recursos">Recursos</a>
+    <a class="botao botao-neutro" href="#android">Android</a>
+    <a class="botao botao-neutro" href="#precos">Preços</a>
+    <a class="botao botao-principal" href="https://licencas.smellsliketech.com.br/comprar">Comprar licença</a>
   </div>
 </header>
 
 <div class="heroi">
   <div class="faixa">
+    <span class="selo-topo">Windows 5.6 · Android 1.5 · 7 dias de teste grátis</span>
     <h1>O sistema da <span>assistência técnica</span>,<br>feito por quem trabalha numa.</h1>
     <p class="linha">
-      Ordem de serviço, cliente, produto e dinheiro no mesmo lugar. Funciona sem internet,
-      acompanha você no celular e entende o que você dita — inclusive o áudio que o cliente
+      Ordem de serviço, cliente, produto, PDFs profissionais e dinheiro no mesmo lugar. Funciona sem internet,
+      acompanha você no celular Android e entende o que você dita — inclusive o áudio que o cliente
       manda no WhatsApp.
     </p>
     <p class="miudo">
-      Nasceu de uma planilha que não dava mais conta. Hoje roda todo dia numa assistência de
-      verdade, em Porto Alegre.
+      Nasceu da rotina real de bancada em Porto Alegre. Teste grátis por 7 dias no Windows e no Android
+      sem precisar cadastrar cartão.
     </p>
 
     <div class="acoes">
-      <a class="botao botao-zap" href="https://wa.me/5551986382043?text=Ol%C3%A1!%20Quero%20uma%20demonstra%C3%A7%C3%A3o%20do%20SLT%20Gest%C3%A3o."
-         target="_blank" rel="noopener">Quero uma demonstração</a>
-      <a class="botao botao-principal" href="https://www.smellsliketech.com.br" target="_blank" rel="noopener">smellsliketech.com.br</a>
+      <a class="botao botao-principal" href="https://licencas.smellsliketech.com.br/comprar">Comprar licença (Pix ou Cartão)</a>
+      <a class="botao botao-play" href="https://play.google.com/store/apps/details?id=br.com.smellsliketech.sltgestao"
+         target="_blank" rel="noopener">▶ Google Play (Android)</a>
+      <a class="botao botao-zap" href="https://wa.me/5551986382043?text=Ol%C3%A1!%20Quero%20testar%20ou%20comprar%20o%20SLT%20Gest%C3%A3o."
+         target="_blank" rel="noopener">Falar no WhatsApp</a>
     </div>
 
     <div class="tira">
-      <div><b>Você escolhe como pagar</b><small>mensal, anual ou uma vez só</small></div>
+      <div><b>7 dias grátis</b><small>teste completo no Windows e no Android</small></div>
       <div><b>Funciona offline</b><small>a internet caiu e o atendimento continua</small></div>
       <div><b>PC + celular</b><small>os mesmos dados nos dois, sincronizados</small></div>
-      <div><b>Ditado no aparelho</b><small>o áudio não sai do seu computador</small></div>
+      <div><b>Licença automática</b><small>Pix ou cartão com envio imediato por e-mail</small></div>
     </div>
   </div>
 </div>
@@ -236,7 +270,7 @@
   <div class="faixa">
     <h2>O que ele faz no seu dia</h2>
     <p class="sub">
-      As telas abaixo são do programa rodando. Os nomes e valores são inventados — nenhum
+      As telas abaixo são do programa rodando. Os nomes e valores são fictícios — nenhum
       dado de cliente real aparece aqui.
     </p>
 
@@ -250,7 +284,7 @@
         </p>
         <ul>
           <li>Busca única no topo: cliente, telefone, número da OS, IMEI, produto</li>
-          <li>Um clique na linha abre a ordem</li>
+          <li>Meta de lucro mensal e acompanhamento diário</li>
         </ul>
       </div>
       <figure>
@@ -260,15 +294,15 @@
 
     <div class="recurso">
       <div class="texto">
-        <h3>Ordens de serviço que se acham</h3>
+        <h3>Ordens de serviço, orçamentos e recibos em PDF</h3>
         <p>
           Filtro por situação, ordenação por data, entrega, valor ou por quanto falta receber.
-          Orçamento e recibo saem em PDF com o seu logotipo, e o cliente recebe pelo WhatsApp
-          sem você sair do programa.
+          Orçamento e recibo saem em PDF limpo com o logotipo e a assinatura própria da sua
+          assistência, prontos para enviar no WhatsApp do cliente.
         </p>
         <ul>
-          <li>Garantia calculada a partir da entrega</li>
-          <li>Anotação interna que nunca sai impressa</li>
+          <li>Recibo contextualiza o defeito informado nas observações e calcula garantia pela entrega</li>
+          <li>Anotação interna nunca aparece nos documentos do cliente</li>
         </ul>
       </div>
       <figure>
@@ -280,13 +314,13 @@
       <div class="texto">
         <h3>Para onde o negócio está indo</h3>
         <p>
-          O mesmo dinheiro visto em sete distâncias — hoje, semana, mês, trimestre, semestre,
-          ano e desde o começo. O gráfico é de velas: verde quando o período faturou mais que
-          o anterior, vermelho quando faturou menos. A linha laranja é o lucro.
+          O caixa real visto em sete distâncias — dia, semana, quinzena, mês, trimestre, semestre
+          e ano — sempre pela data de recebimento efetivo. Gere também o Relatório de Desempenho
+          em PDF completo do período.
         </p>
         <ul>
-          <li>Projeção de 7, 15 e 30 dias, separando o que já está combinado do que é estimativa</li>
-          <li>Clientes que voltam, clientes que sumiram, serviços que mais rendem</li>
+          <li>Projeção de 7, 15 e 30 dias separando o combinado do estimado</li>
+          <li>Clientes que voltam, clientes que sumiram e serviços que mais rendem</li>
         </ul>
       </div>
       <figure>
@@ -298,9 +332,8 @@
       <div class="texto">
         <h3>Clientes e histórico</h3>
         <p>
-          Quantas vezes cada um voltou, quanto já gastou, quando foi a última vez. Telefone
-          repetido vira aviso de cadastro duplicado, e os dois podem ser unidos sem perder
-          histórico.
+          Quantas vezes cada cliente voltou, quanto já pagou e quando foi o último atendimento.
+          Telefone repetido gera aviso de cadastro duplicado, com união segura sem perder o histórico.
         </p>
       </div>
       <figure>
@@ -325,10 +358,9 @@
       <div class="texto">
         <h3>Quem paga em partes</h3>
         <p>
-          Parcelamento e cobrança que se repete, no ritmo que você combinou: toda semana, a
-          cada duas, ou todo mês. Cada parcela tem data e um botão de "recebi" — e o
-          "a receber" passa a mostrar só o que falta entrar, com o vencimento mais próximo
-          na frente.
+          Parcelamento e cobrança recorrente no ritmo combinado: semanal, quinzenal ou mensal.
+          Cada parcela tem data e botão de recebimento — e o "a receber" mostra exatamente o que
+          falta entrar, com o vencimento mais próximo na frente.
         </p>
       </div>
       <figure>
@@ -338,113 +370,147 @@
   </div>
 </section>
 
+<section id="android">
+  <div class="faixa">
+    <h2>No bolso também — App Android no Google Play</h2>
+    <p class="sub">
+      Sincronize sua conta Google para levar todas as ordens, clientes, produtos, caixa e PDFs
+      para o celular. Funciona offline e sobe as alterações automaticamente quando o sinal volta.
+    </p>
+
+    <div class="acoes" style="margin-top:0; margin-bottom:12px;">
+      <a class="botao botao-play" href="https://play.google.com/store/apps/details?id=br.com.smellsliketech.sltgestao"
+         target="_blank" rel="noopener">▶ Abrir SLT Gestão no Google Play</a>
+    </div>
+    <p style="font-size:13px; color:var(--texto-suave); margin-top:4px;">
+      Pacote oficial: <code>br.com.smellsliketech.sltgestao</code> · Incluso na licença do SLT Gestão sem custo extra.
+    </p>
+
+    <div class="galeria-mobile">
+      <figure>
+        <img src="assets/print-01-painel.png" alt="Painel inicial do SLT Gestão no Android com meta de lucro e OS recentes" loading="lazy">
+        <figcaption>Painel e meta de lucro</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/print-02-ordens.png" alt="Lista de ordens de serviço no app Android" loading="lazy">
+        <figcaption>Ordens de serviço e filtros</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/print-03-detalhe-os-pdf.png" alt="Detalhe da OS e prévia de recibo em PDF no Android" loading="lazy">
+        <figcaption>OS e recibo em PDF no WhatsApp</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/print-04-evolucao.png" alt="Evolução financeira e caixa real no Android" loading="lazy">
+        <figcaption>Evolução e caixa real</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="faixa">
     <h2>O que o diferencia</h2>
-    <p class="sub">Três decisões que mudam o dia de quem atende balcão.</p>
+    <p class="sub">Decisões pensadas para o balcão real de assistência técnica.</p>
 
     <div class="cartoes">
       <div class="cartao">
         <h3>Seus dados são seus</h3>
         <p>
           O programa guarda tudo no seu computador e funciona sem internet. A nuvem é
-          opcional e serve para levar os mesmos dados ao celular — não para prender você a
-          uma mensalidade.
+          isolada na sua conta Google e serve para sincronizar com o celular.
         </p>
       </div>
       <div class="cartao">
         <h3>Fala em vez de digitar</h3>
         <p>
           "Cria uma OS para o João, Moto G54, troca de tela, valor 320, pago no Pix" abre a
-          ordem completa. A transcrição roda no próprio aparelho: o áudio do seu cliente não
-          é enviado para servidor nenhum.
+          ordem completa. A transcrição roda no próprio aparelho: o áudio não vai para servidor externo.
         </p>
       </div>
       <div class="cartao">
         <h3>Nada é gravado sem você ver</h3>
         <p>
-          Antes de salvar, a tela mostra campo a campo o que entendeu. Quando há dois
-          clientes com o mesmo nome, ele pergunta em vez de escolher — nome errado no recibo
-          é problema seu, não do programa.
+          Antes de salvar, a tela mostra campo a campo o que entendeu e pergunta quando há
+          clientes com o mesmo nome.
         </p>
       </div>
       <div class="cartao">
-        <h3>No bolso também</h3>
+        <h3>PDF com sua marca e assinatura</h3>
         <p>
-          Aplicativo Android com as mesmas ordens, clientes e produtos. Dá para dar baixa numa
-          parcela na porta da oficina e receber, pelo menu Compartilhar do WhatsApp, o áudio
-          ou a foto que o cliente mandou.
+          Envie o logotipo e a assinatura própria do responsável em Configurações para que
+          orçamentos, recibos e relatórios saiam com a cara da sua assistência.
         </p>
       </div>
       <div class="cartao">
         <h3>Backup que você controla</h3>
         <p>
-          Exportação completa em um arquivo, restauração em dois cliques. Sem depender de
-          ninguém para recuperar o seu histórico.
+          Exportação completa em um arquivo, restauração em dois cliques. Mesmo se a licença
+          expirar, seus dados nunca são apagados e continuam abertos para consulta e backup.
         </p>
       </div>
       <div class="cartao">
-        <h3>Importa a sua planilha</h3>
+        <h3>Ativação automática</h3>
         <p>
-          Começa com o histórico que você já tem. A planilha continua funcionando enquanto
-          você ganha confiança no sistema.
+          Comprou pelo Mercado Pago (Pix ou Cartão)? A chave do Windows chega automaticamente
+          no seu e-mail e o app Android é liberado na sua conta Google na hora.
         </p>
       </div>
     </div>
   </div>
 </section>
 
-<section>
+<section id="precos">
   <div class="faixa">
-    <h2>Preço</h2>
-    <p class="sub">Uma licença por computador. Sem cobrança por ordem, por cliente ou por usuário —
-      e o aplicativo do celular vem junto, sem custo à parte.</p>
+    <h2>Planos e licença</h2>
+    <p class="sub">Sem cobrança por ordem, por cliente ou por documento — Windows + aplicativo Android incluídos na mesma licença. Teste grátis por 7 dias antes de decidir.</p>
 
     <div class="preco">
       <div>
         <b>R$ 89,90/mês</b>
-        <small>plano mensal, renovável</small>
+        <small>plano mensal (30 dias)</small>
       </div>
       <div>
-        <b>R$ 989/ano</b>
-        <small>equivale a R$ 82,42 por mês</small>
+        <b>R$ 989,00/ano</b>
+        <small>12 meses · até 12x no cartão ou Pix</small>
       </div>
       <div>
-        <b>R$ 3.899 uma vez</b>
-        <small>vitalícia, em até 12x de R$ 324,92 no cartão</small>
+        <b>R$ 3.899,00 uma vez</b>
+        <small>vitalícia · pagamento único em até 12x no cartão</small>
       </div>
     </div>
 
-    <div style="margin-top:20px">
-      <a class="botao botao-zap" href="https://wa.me/5551986382043?text=Ol%C3%A1!%20Quero%20comprar%20o%20SLT%20Gest%C3%A3o."
-         target="_blank" rel="noopener">Falar comigo no WhatsApp</a>
+    <div class="acoes" style="margin-top:22px">
+      <a class="botao botao-principal" href="https://licencas.smellsliketech.com.br/comprar">Comprar agora com Mercado Pago (Pix / Cartão)</a>
+      <a class="botao botao-zap" href="https://wa.me/5551986382043?text=Ol%C3%A1!%20Quero%20comprar%20ou%20tirar%20d%C3%BAvidas%20sobre%20o%20SLT%20Gest%C3%A3o."
+         target="_blank" rel="noopener">Falar no WhatsApp</a>
     </div>
   </div>
 </section>
 
 <section>
   <div class="faixa">
-    <h2>Perguntas que sempre fazem</h2>
+    <h2>Perguntas frequentes</h2>
 
     <div class="cartoes">
       <div class="cartao">
         <h3>Preciso de internet?</h3>
-        <p>Não. O programa é instalado no computador e funciona offline. A internet só é
-          necessária se você quiser usar o celular com os mesmos dados.</p>
+        <p>Não. O programa funciona offline no Windows e no Android. A internet só é
+          necessária para sincronizar os dois aparelhos ou ativar a licença.</p>
       </div>
       <div class="cartao">
-        <h3>E se eu trocar de computador?</h3>
-        <p>O backup leva clientes, ordens, produtos e gastos. A licença é por máquina — fale
-          comigo e a gente resolve a transferência.</p>
+        <h3>Como recebo minha licença?</h3>
+        <p>Assim que o Pix ou cartão é aprovado no Mercado Pago, enviamos sua chave (.lic)
+          automaticamente para o seu e-mail e liberamos a sua conta Google no Android.</p>
       </div>
       <div class="cartao">
         <h3>Funciona para que tipo de assistência?</h3>
-        <p>Celular, notebook, desktop, impressora, CFTV. Os tipos de equipamento e as
-          categorias de peça são livres — você cadastra os seus.</p>
+        <p>Celular, notebook, desktop, impressora, eletrônica, CFTV. Os equipamentos e
+          categorias são livres — você cadastra os da sua oficina.</p>
       </div>
       <div class="cartao">
-        <h3>Dá para testar antes?</h3>
-        <p>Dá. Chame no WhatsApp que eu mostro o sistema rodando e tiro suas dúvidas.</p>
+        <h3>Dá para testar antes de pagar?</h3>
+        <p>Sim! Novas instalações no Windows e novas contas no Android têm 7 dias de teste
+          gratuito completo, sem precisar informar cartão.</p>
       </div>
     </div>
   </div>
@@ -454,16 +520,17 @@
   <div class="faixa">
     <div>
       <strong style="color:var(--texto-forte)">Smells Like Tech Informática</strong><br>
-      Porto Alegre · RS
+      Porto Alegre · RS · CNPJ 30.054.253/0001-09
     </div>
     <div style="margin-left:auto">
+      <a href="https://softwares.smellsliketech.com.br" target="_blank" rel="noopener">Softwares SLT</a>
       <a href="https://www.smellsliketech.com.br" target="_blank" rel="noopener">smellsliketech.com.br</a>
+      <a href="https://licencas.smellsliketech.com.br/privacidade" target="_blank" rel="noopener">Privacidade</a>
       <a href="https://wa.me/5551986382043" target="_blank" rel="noopener">WhatsApp (51) 98638-2043</a>
     </div>
   </div>
   <div class="faixa" style="margin-top:22px; font-size:12.5px;">
-    Esta é uma página de apresentação. O código-fonte do SLT Gestão não é público, e as telas
-    mostradas usam dados inventados.
+    As telas mostradas nesta página usam dados fictícios. Nenhum dado real de cliente é exibido.
   </div>
 </footer>
 

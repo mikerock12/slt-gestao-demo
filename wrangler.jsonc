@@ -1,0 +1,14 @@
+{
+  "name": "slt-gestao-site",
+  "compatibility_date": "2025-11-01",
+  "account_id": "2133173d9551d8319db79b1b03102b67",
+  "assets": {
+    "directory": "."
+  },
+  "routes": [
+    {
+      "pattern": "sltgestao.smellsliketech.com.br",
+      "custom_domain": true
+    }
+  ]
+}
